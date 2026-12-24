@@ -470,6 +470,15 @@ class IMManager {
     return value;
   }
 
+  /// Сүлжээ солигдсон / компьютер нойрноос сэрсэн: core-ийг шууд дахин холбогдуулна (heartbeat-ийн
+  /// timeout хүлээхгүй). iOS/Android/macOS-д native plugin өөрөө дууддаг; Windows-д апп дуудна.
+  Future<dynamic> networkStatusChanged({String? operationID}) => _channel.invokeMethod(
+        'networkStatusChanged',
+        _buildParam({
+          'operationID': Utils.checkOperationID(operationID),
+        }),
+      );
+
   /// Get login status
   /// 1: logout 2: logging  3: logged
   Future<int?> getLoginStatus({

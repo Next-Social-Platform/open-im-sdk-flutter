@@ -5,12 +5,13 @@ homepage: https://www.openim.io
 repository: https://github.com/openimsdk/open-im-sdk-flutter
 
 environment:
-  sdk: ">=3.0.0 <4.0.0"
+  sdk: ">=3.1.0 <4.0.0"
   flutter: ">=1.20.0"
 
 dependencies:
   flutter:
     sdk: flutter
+  ffi: ^2.1.0
 
 dev_dependencies:
   flutter_test:
@@ -34,6 +35,8 @@ flutter:
         pluginClass: FlutterOpenimSdkPlugin
       macos:
         pluginClass: SwiftFlutterOpenimSdkPlugin
+      windows:
+        ffiPlugin: true
 
   # To add assets to your plugin package, add an assets section, like this:
   # assets:
